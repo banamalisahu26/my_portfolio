@@ -106,7 +106,7 @@ export default function Footer({ onNavigate }) {
         </div>
 
         <div className="footer__bottom">
-          <span>Designed and Developed by Banamali Sahu</span>
+          <span>&copy; {new Date().getFullYear()} Banamali Sahu. All rights reserved. Designed and Developed by Banamali Sahu.</span>
           <span className="footer__bottom-tags">ECE • VLSI • Embedded Systems</span>
         </div>
       </div>
