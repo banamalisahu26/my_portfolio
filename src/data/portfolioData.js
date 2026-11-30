@@ -28,8 +28,8 @@ export const personalInfo = {
     isEmailPlaceholder: false,
     linkedinUrl: 'https://www.linkedin.com/in/banamali-sahu',
     linkedinLabel: 'linkedin.com/in/banamali-sahu',
-    githubUrl: '',
-    githubLabel: 'github.com/banamali-sahu (Placeholder)',
+    githubUrl: 'https://github.com/banamalisahu26',
+    githubLabel: 'github.com/banamalisahu26',
   },
 };
 
@@ -211,7 +211,7 @@ export const projects = [
     ],
     outcome:
       'Successfully developed an integrated experimental prototype demonstrating multimodal physiological sensing, embedded processing, wireless communication, and remote patient monitoring.',
-    githubUrl: '',
+    githubUrl: 'https://github.com/banamalisahu26/POC-NI-Project-',
   },
   {
     id: 'rtc-async-counters',
@@ -249,7 +249,7 @@ export const projects = [
       'H-bridge DC motor actuation and speed/direction control via L298N driver.',
       'Real-time distance measurement and collision prevention using HC-SR04 ultrasonic ranging.',
     ],
-    githubUrl: '',
+    githubUrl: 'https://github.com/banamalisahu26/Bluetooth-Controlled-car-',
   },
   {
     id: 'smart-irrigation',
@@ -270,7 +270,7 @@ export const projects = [
       'Automated threshold-based water pump actuation via relay module controlled by ESP32.',
       'IoT connectivity for remote environmental status monitoring and irrigation scheduling.',
     ],
-    githubUrl: '',
+    githubUrl: 'https://github.com/banamalisahu26/smart-irrigation-system',
   },
 ];
 
