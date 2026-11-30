@@ -126,7 +126,7 @@ export const projects = [
       'Electrodermal activity (EDA) / Galvanic Skin Response (GSR) signal conditioning for stress-level tracking.',
       'ESP32 wireless telemetry integrated with a custom-built Flutter/Dart mobile interface for live data visualization.',
     ],
-    githubUrl: '', // Placeholder: add repository URL when available
+    githubUrl: 'https://github.com/banamalisahu26/stress-monitoring-system-',
   },
   {
     id: 'iomt-framework',
