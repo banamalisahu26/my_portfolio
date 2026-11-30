@@ -1,7 +1,7 @@
 import React from 'react';
-import { Maximize2 } from 'lucide-react';
+import { Maximize2, Images } from 'lucide-react';
 
-export default function ProjectVisual({ type, code, imagePath, title, onImageClick }) {
+export default function ProjectVisual({ type, code, imagePath, title, photoCount = 0, onImageClick }) {
   if (imagePath) {
     return (
       <button
@@ -33,6 +33,28 @@ export default function ProjectVisual({ type, code, imagePath, title, onImageCli
             display: 'block',
           }}
         />
+        {photoCount > 0 && (
+          <span
+            style={{
+              position: 'absolute',
+              left: '10px',
+              bottom: '10px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+              padding: '4px 9px',
+              borderRadius: '999px',
+              background: 'rgba(5, 8, 17, 0.85)',
+              border: '1px solid rgba(34, 211, 238, 0.35)',
+              color: '#38bdf8',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.72rem',
+            }}
+          >
+            <Images size={12} />
+            {photoCount} {photoCount === 1 ? 'Photo' : 'Photos'}
+          </span>
+        )}
         {onImageClick && (
           <span
             style={{

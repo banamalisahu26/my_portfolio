@@ -59,20 +59,23 @@ export default function Projects() {
         )}
 
         <div className="projects__grid">
-          {projects.map((project, idx) => (
+          {projects.map((project) => {
+            const photoCount = project.images?.length || (project.imagePath ? 1 : 0);
+            return (
             <motion.article
               key={project.id}
               className="glass-card project-card"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.25 }}
             >
               <ProjectVisual
                 type={project.visualType}
                 code={project.code}
                 imagePath={project.imagePath}
                 title={project.title}
+                photoCount={photoCount}
                 onImageClick={project.imagePath ? () => openPhotoLightbox(project, 0) : undefined}
               />
 
@@ -114,7 +117,8 @@ export default function Projects() {
                 </button>
               </div>
             </motion.article>
-          ))}
+            );
+          })}
         </div>
       </div>
 
