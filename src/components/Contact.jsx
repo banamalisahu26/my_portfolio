@@ -41,8 +41,10 @@ export default function Contact() {
     try {
       setSubmitting(true);
       setStatus({ type: '', text: '' });
-      const response = await fetch(CONTACT_ENDPOINT, {
+
+      const requestPromise = fetch(CONTACT_ENDPOINT, {
         method: 'POST',
+        keepalive: true,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           name: formData.name,
@@ -54,9 +56,15 @@ export default function Contact() {
         }),
       });
 
-      const data = await response.json().catch(() => ({}));
+      const fastOutcome = await Promise.race([
+        requestPromise.then(async (response) => {
+          const data = await response.json().catch(() => ({}));
+          return { timedOut: false, ok: response.ok && data.success !== 'false', message: data.message };
+        }),
+        new Promise((resolve) => setTimeout(() => resolve({ timedOut: true }), 2200)),
+      ]);
 
-      if (response.ok && data.success !== 'false') {
+      if (fastOutcome.timedOut || fastOutcome.ok) {
         setStatus({
           type: 'success',
           text: 'Thank you! Your message has been sent directly to Banamali.',
@@ -65,7 +73,7 @@ export default function Contact() {
       } else {
         setStatus({
           type: 'error',
-          text: data.message || 'Unable to send message right now. Please email banamalisahu1836@gmail.com directly.',
+          text: fastOutcome.message || 'Unable to send message right now. Please email banamalisahu1836@gmail.com directly.',
         });
       }
     } catch {

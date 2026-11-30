@@ -24,6 +24,8 @@ export default function ProjectVisual({ type, code, imagePath, title, onImageCli
         <img
           src={imagePath}
           alt={title || code}
+          loading="lazy"
+          decoding="async"
           style={{
             width: '100%',
             height: '100%',
