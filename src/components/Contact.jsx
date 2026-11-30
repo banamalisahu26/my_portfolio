@@ -4,8 +4,8 @@ import { Mail, Linkedin, Github, Send, Info, MapPin } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import './Contact.css';
 
-// Set this to your real Formspree / backend endpoint when ready to enable live submissions.
-const CONTACT_ENDPOINT = '';
+// Direct email delivery via FormSubmit (sends directly to banamalisahu1836@gmail.com).
+const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/banamalisahu1836@gmail.com';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -40,20 +40,39 @@ export default function Contact() {
 
     try {
       setSubmitting(true);
+      setStatus({ type: '', text: '' });
       const response = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          _replyto: formData.email,
+          _subject: `Portfolio Message: ${formData.subject}`,
+          _template: 'table',
+          message: formData.message,
+        }),
       });
 
-      if (response.ok) {
-        setStatus({ type: 'success', text: 'Thank you! Your message has been sent.' });
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok && data.success !== 'false') {
+        setStatus({
+          type: 'success',
+          text: 'Thank you! Your message has been sent directly to Banamali.',
+        });
         setFormData({ name: '', email: '', subject: '', message: '' });
       } else {
-        setStatus({ type: 'error', text: 'Unable to send message. Please try again later.' });
+        setStatus({
+          type: 'error',
+          text: data.message || 'Unable to send message right now. Please email banamalisahu1836@gmail.com directly.',
+        });
       }
     } catch {
-      setStatus({ type: 'error', text: 'Network error while sending message.' });
+      setStatus({
+        type: 'error',
+        text: 'Network error while sending message. Please email banamalisahu1836@gmail.com directly.',
+      });
     } finally {
       setSubmitting(false);
     }
