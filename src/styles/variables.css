@@ -1,10 +1,10 @@
 :root {
   /* Core Surfaces */
-  --bg-primary: #091022;
-  --bg-secondary: #0f172a;
-  --bg-card: rgba(19, 30, 54, 0.74);
-  --bg-card-solid: #131e36;
-  --bg-elevated: rgba(24, 38, 68, 0.86);
+  --bg-primary: #050811;
+  --bg-secondary: #0a101f;
+  --bg-card: rgba(15, 23, 42, 0.72);
+  --bg-card-solid: #0f172a;
+  --bg-elevated: rgba(18, 29, 52, 0.85);
 
   /* Accents */
   --accent-blue: #3b82f6;
