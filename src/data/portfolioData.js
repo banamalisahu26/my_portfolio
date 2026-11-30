@@ -113,6 +113,10 @@ export const projects = [
     domain: 'Biomedical & Mobile IoT',
     visualType: 'biomedical-waveform',
     imagePath: '/projects/stress-monitor.jpg',
+    images: [
+      '/projects/stress-monitor.jpg',
+      '/projects/stress-monitor-app.jpg',
+    ],
     title: 'Smart Stress and Physiological Health Monitoring System',
     shortDescription:
       'A portable hardware-integrated healthcare monitoring system tracking heart rate, SpO2, and electrodermal activity (GSR) with ESP32, paired with a custom Flutter mobile application for real-time visualization.',
@@ -143,18 +147,70 @@ export const projects = [
   {
     id: 'poc-ni-diagnostic',
     code: 'PRJ-03',
-    domain: 'Clinical Hardware & Mobile Integration',
+    domain: 'Biomedical Electronics | Embedded Systems | IoT',
     visualType: 'poc-sensor-hub',
     imagePath: '/projects/poc-ni.jpg',
     title: 'Point-of-Care Diagnostic Model (POC-NI)',
+    subtitle:
+      'Microcontroller-Based Non-Invasive Monitoring and Preliminary Hemorrhagic Disease Risk Assessment',
+    projectType: 'Biomedical Electronics | Embedded Systems | IoT | Healthcare Technology',
     shortDescription:
-      'A research-based prototype developed during the IASc-INSA-NASI Summer Research Fellowship at ICMR-RMRIMS, Patna. Integrates non-invasive physiological hardware acquisition on ESP32-S3 with LoRa telemetry and mobile application support for feverish patients.',
-    technologies: ['ESP32-S3', 'AD8232', 'MAX30102', 'MLX90640', 'AS7263', 'LoRa SX1278', 'Mobile App Integration'],
-    highlights: [
-      'Multi-modal non-invasive sensor fusion: ECG (AD8232), PPG/SpO2 (MAX30102), IR thermal imaging (MLX90640), and spectral sensing (AS7263).',
-      'ESP32-S3 microcontroller firmware for synchronized physiological signal acquisition.',
-      'Long-range LoRa SX1278 wireless transmission paired with mobile application integration for point-of-care diagnostic support.',
+      'Developed a portable, microcontroller-based healthcare monitoring prototype designed to acquire multiple physiological parameters through non-invasive biomedical sensors. The system integrates ECG, pulse oximetry, thermal imaging, and near-infrared sensing to support preliminary assessment of physiological changes associated with hemorrhagic conditions.',
+    technologies: [
+      'ESP32-S3',
+      'AD8232',
+      'MAX30102',
+      'MLX90640',
+      'AS7265x',
+      'LoRa SX1278',
+      'Flutter',
+      'Web Dashboard',
     ],
+    highlights: [
+      'Real-time ECG, HR/SpO2 (MAX30102), non-contact thermal imaging (MLX90640), and NIR spectral analysis (AS7265x) extracting PI, PPG Amplitude, AC, and DC components.',
+      'Embedded ML-based hemorrhagic risk classification on ESP32-S3 with local SSD1306 OLED display.',
+      'Long-range LoRa SX1278 transmission to ESP32 Gateway with real-time Web Dashboard and Flutter mobile app.',
+    ],
+    keyFeatures: [
+      'Real-time ECG signal acquisition and waveform monitoring.',
+      'Heart rate and SpO₂ measurement using the MAX30102 sensor.',
+      'Non-contact thermal imaging using the MLX90640.',
+      'NIR signal analysis using the AS7265x sensor.',
+      'Extraction of four NIR-related parameters: Perfusion Index (PI), PPG Amplitude, AC Component, and DC Component.',
+      'Embedded ML based hemorrhagic risk classification using physiological parameters.',
+      'Long-range wireless data transmission using LoRa.',
+      'Real-time monitoring through a web dashboard and Flutter mobile application.',
+      'Local OLED display for physiological readings and system status.',
+    ],
+    hardwareComponents: [
+      'ESP32-S3 Development Board',
+      'AD8232 ECG Sensor',
+      'MAX30102 Pulse Oximeter',
+      'MLX90640 Thermal Camera',
+      'AS7265x NIR Spectral Sensor',
+      'RA-02 LoRa Module (SX1278)',
+      'ESP32 Gateway',
+      'SSD1306 OLED Display',
+      'Li-ion Battery and TP4056 Charging Module',
+    ],
+    softwareTech: [
+      { label: 'Embedded Programming', value: 'C/C++' },
+      { label: 'Microcontroller', value: 'ESP32-S3' },
+      { label: 'Communication', value: 'SPI, I²C, LoRa, Wi-Fi' },
+      { label: 'Mobile Application', value: 'Flutter and Dart' },
+      { label: 'Monitoring', value: 'Web Dashboard' },
+      { label: 'Data Processing', value: 'Signal Processing and ML-Based Classification' },
+    ],
+    contributions: [
+      'Integrated multiple biomedical sensors with the ESP32-S3.',
+      'Developed embedded firmware for sensor data acquisition and processing.',
+      'Implemented physiological parameter monitoring and rule-based risk classification.',
+      'Integrated LoRa-based communication between the patient unit and gateway.',
+      'Developed the real-time monitoring interface through a web dashboard and Flutter application.',
+      'Performed prototype testing and evaluated sensor readings and communication performance.',
+    ],
+    outcome:
+      'Successfully developed an integrated experimental prototype demonstrating multimodal physiological sensing, embedded processing, wireless communication, and remote patient monitoring.',
     githubUrl: '',
   },
   {
@@ -180,6 +236,10 @@ export const projects = [
     domain: 'Robotics & Control',
     visualType: 'robotics-sonar',
     imagePath: '/projects/robot-car.jpg',
+    images: [
+      '/projects/robot-car.jpg',
+      '/projects/robot-car-circuit.jpg',
+    ],
     title: 'Bluetooth-Controlled Obstacle-Avoiding Robot',
     shortDescription:
       'Developed a mobile-controlled robotic vehicle with obstacle detection and avoidance capabilities.',
@@ -196,6 +256,11 @@ export const projects = [
     code: 'PRJ-06',
     domain: 'IoT Automation',
     visualType: 'iot-telemetry',
+    imagePath: '/projects/smart-irrigation-hardware.jpg',
+    images: [
+      '/projects/smart-irrigation-hardware.jpg',
+      '/projects/smart-irrigation-dashboard.jpg',
+    ],
     title: 'Smart Irrigation System',
     shortDescription:
       'An IoT-based irrigation prototype that monitors soil conditions and supports automated irrigation control.',

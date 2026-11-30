@@ -1,17 +1,24 @@
 import React from 'react';
+import { Maximize2 } from 'lucide-react';
 
-export default function ProjectVisual({ type, code, imagePath, title }) {
+export default function ProjectVisual({ type, code, imagePath, title, onImageClick }) {
   if (imagePath) {
     return (
-      <div
+      <button
+        type="button"
+        onClick={onImageClick}
+        aria-label={`View full photo for ${title || code}`}
         style={{
           position: 'relative',
           width: '100%',
-          height: '168px',
+          height: '188px',
           borderRadius: '10px',
           overflow: 'hidden',
           background: '#070d1d',
           border: '1px solid rgba(34, 211, 238, 0.24)',
+          padding: 0,
+          cursor: onImageClick ? 'pointer' : 'default',
+          display: 'block',
         }}
       >
         <img
@@ -24,7 +31,29 @@ export default function ProjectVisual({ type, code, imagePath, title }) {
             display: 'block',
           }}
         />
-      </div>
+        {onImageClick && (
+          <span
+            style={{
+              position: 'absolute',
+              right: '10px',
+              bottom: '10px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+              padding: '4px 9px',
+              borderRadius: '999px',
+              background: 'rgba(5, 8, 17, 0.82)',
+              border: '1px solid rgba(34, 211, 238, 0.35)',
+              color: '#e2e8f0',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.72rem',
+            }}
+          >
+            <Maximize2 size={12} />
+            View Photo
+          </span>
+        )}
+      </button>
     );
   }
 
